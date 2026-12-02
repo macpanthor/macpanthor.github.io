@@ -47,7 +47,7 @@ img {
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -86,7 +86,7 @@ img {
 }
 
 .nav-container {
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
