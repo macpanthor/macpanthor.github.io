@@ -4,8 +4,8 @@
 
 // ===== DYNAMIC TEXT TYPING (Hero Subtitle) =====
 const roles = [
-  'Aspiring Cybersecurity Professional',
-  'Hardware Maker & Developer',
+  'an Aspiring Cybersecurity Professional',
+  'a Hardware Maker & Developer',
 ];
 
 const dynamicEl = document.getElementById('dynamicText');
@@ -16,6 +16,7 @@ let typeSpeed = 80;
 
 function typeEffect() {
   if (!dynamicEl) return;
+  dynamicEl.classList.add('typing');
   const currentRole = roles[roleIndex];
 
   if (isDeleting) {
@@ -53,8 +54,9 @@ const navLinks = document.getElementById('navLinks');
 
 if (hamburger && navLinks) {
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
   });
 
   // Close mobile menu when a link is clicked
@@ -62,6 +64,7 @@ if (hamburger && navLinks) {
     link.addEventListener('click', () => {
       hamburger.classList.remove('active');
       navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     });
   });
 }
@@ -83,26 +86,27 @@ function updateActiveLink() {
     }
   });
 
+  if (!current) return;
+
   navLinkEls.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
+    const [page, hash] = link.getAttribute('href').split('#');
+    const currentId = '#' + current;
+    const isMatch =
+      hash === current ||
+      (!hash && page === current + '.html');
+    link.classList.toggle('active', isMatch);
   });
 }
 
-window.addEventListener('scroll', updateActiveLink);
+window.addEventListener('scroll', updateActiveLink, { passive: true });
+window.addEventListener('DOMContentLoaded', updateActiveLink);
 
 // ===== SCROLL-BASED NAVBAR SHADOW =====
 const navbar = document.getElementById('navbar');
 
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
 
 // ===== SCROLL REVEAL ANIMATIONS (Intersection Observer) =====
 const revealElements = document.querySelectorAll(
@@ -175,16 +179,29 @@ if (contactForm) contactForm.addEventListener('submit', async (e) => {
     });
 
     if (response.ok) {
-      // Show success message (replaces the form)
-      contactForm.innerHTML = `
-        <div class="form-success form-status">
-          <svg class="icon"><use href="#i-check-circle"/></svg>
-          <p>Thank you, <strong>${name}</strong>! Your message has been sent.</p>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
-            I'll get back to you soon.
-          </p>
-        </div>
-      `;
+      // Show success message (replaces the form) using safe DOM nodes
+      const success = document.createElement('div');
+      success.className = 'form-success form-status';
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'icon');
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#i-check-circle');
+      svg.appendChild(use);
+
+      const thanks = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      thanks.append('Thank you, ', strong, '! Your message has been sent.');
+
+      const followup = document.createElement('p');
+      followup.style.color = 'var(--text-secondary)';
+      followup.style.fontSize = '0.9rem';
+      followup.style.marginTop = '8px';
+      followup.textContent = "I'll get back to you soon.";
+
+      success.append(svg, thanks, followup);
+      contactForm.replaceChildren(success);
     } else {
       const data = await response.json().catch(() => null);
       const errMsg = data && data.errors && data.errors[0] ? data.errors[0].message : 'Something went wrong. Please try again.';

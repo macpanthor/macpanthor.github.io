@@ -34,7 +34,7 @@ Single-page layout with sections for Home (hero + typewriter), About, Skills (gr
 
 A standalone projects page (reuses the same navbar, footer, and design system). It includes:
 
-- A **featured case study** of the **Warden Inspection System** — a private, production-grade hostel management platform built for Albukhary International University (AIU) — with real metrics (13 hostel blocks, ~946 rooms, 26 database tables, 6 roles, ~31k lines of code), grouped feature lists (core modules, compliance & governance, engineering highlights), and a technology-stack breakdown.
+- A **featured case study** of the **Warden Inspection System** — a private, production-grade hostel management platform built for Albukhary International University (AIU) — with verified metrics (13 hostel blocks, ~945 rooms, ~2,805 bed zones, 42 database tables, 42 permission flags, 34 routed API actions, 6 roles, ~76k lines across 162 files, 160 commits on `main`), grouped feature lists (core modules, compliance & governance, engineering highlights), and a technology-stack breakdown.
 - Cards for the remaining projects (WLED desk build, C grade manager, 3D printing, ESP32 eye tracking, Ollama local AI, ComfyUI, and the go.macpanthor URL shortener), each with a brief description and a compact feature list.
 
 > **Note:** The Warden Inspection System is a **private repository**, so it has no public GitHub link. The page directs visitors to request a code walkthrough or demo instead.
